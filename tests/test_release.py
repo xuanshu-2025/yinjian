@@ -37,7 +37,10 @@ class PublicSource(unittest.TestCase):
         files=set(manifest())
         for name in files:
             if name.endswith(".md"):
-                for href in re.findall(r"\]\(([^)]+)\)",(ROOT/name).read_text(encoding="utf-8")):
+                body = (ROOT/name).read_text(encoding="utf-8")
+                links = re.findall(r"\]\(([^)]+)\)",body)
+                links.extend(re.findall(r'<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"',body))
+                for href in links:
                     if "://" not in href and not href.startswith("#"):
                         target=((ROOT/name).parent / href.split("#")[0]).resolve()
                         self.assertIn(target.relative_to(ROOT).as_posix(),files,name)
@@ -53,6 +56,18 @@ class PublicSource(unittest.TestCase):
                     self.assertNotIn("玄枢Ai",text)
         self.assertEqual(set(p.relative_to(ROOT).as_posix() for p in (ROOT/"licenses").glob("*.txt")),
                          {f for f in files if f.startswith("licenses/")})
+
+    def test_latest_exe_is_the_first_readme_action(self):
+        html = (ROOT/"README.md").read_text(encoding="utf-8").strip()
+        asset = "Yinjian-Windows-x64.exe"
+        url = "https://github.com/xuanshu-2025/yinjian/releases/latest/download/" + asset
+        self.assertRegex(html, r'^<p align="center">\s*<a href="' + re.escape(url) +
+                         r'">\s*<img src="docs/download-windows\.svg"')
+        self.assertGreaterEqual(html.count(url),2)  # Includes a fallback for images disabled.
+        self.assertNotIn("/releases/download/v",html)
+        for path in ("windows/build.py",".github/workflows/windows-download.yml","docs/RELEASE.md"):
+            self.assertIn(path,manifest())
+            self.assertIn(asset,(ROOT/path).read_text(encoding="utf-8"))
 
     def test_personal_licence_and_component_boundary(self):
         tag = "LicenseRef-Yinjian-Personal-1.0"

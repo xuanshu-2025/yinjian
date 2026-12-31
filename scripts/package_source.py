@@ -11,8 +11,9 @@ from windows.build import resources
 VERSION = "2.0.0"
 PROJECT = (
     ".gitignore", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/workflows/windows-download.yml",
     "README.md", "SECURITY.md", "requirements.txt",
-    "docs/RELEASE.md", "docs/example-output.pdf", "docs/preview.png",
+    "docs/RELEASE.md", "docs/example-output.pdf", "docs/preview.png", "docs/download-windows.svg",
     "scripts/make-sample.py", "scripts/make-seal.py", "scripts/package_source.py",
     "src/main.py", "src/model.py", "src/ui.py", "src/notices.py", "src/layouts.py",
     "src/preview.py", "src/pdf_export.py", "src/image_io.py",

@@ -1,0 +1,59 @@
+name: Windows 下载入口
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-download-${{ github.event.release.id || 'latest' }}
+
+jobs:
+  check-download:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: 检查正式版 EXE，必要时补齐固定文件名
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id || 'latest' }}
+        run: |
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base = f"repos/{repo}/releases"
+          stable = "Yinjian-Windows-x64.exe"
+          def read_release(key):
+              return json.loads(subprocess.check_output(["gh", "api", f"{base}/{key}"]))
+
+          release = read_release(os.environ["RELEASE_ID"])
+          if release["draft"] or release["prerelease"]:
+              raise SystemExit("仅检查正式版。")
+          assets = {a["name"]: a for a in release["assets"] if a["state"] == "uploaded"}
+          if stable in assets and assets[stable]["size"] > 0:
+              print(f"已有 {stable}，无需重复上传。")
+              raise SystemExit(0)
+
+          candidates = [a for name, a in assets.items() if name == "印笺.exe" or
+                        re.fullmatch(r"(?:Yinjian|印笺)-v?\d+(?:\.\d+)+-Windows-x64\.exe", name, re.I)]
+          if len(candidates) != 1:
+              raise SystemExit(f"未能唯一确定 Windows x64 程序，请直接上传 {stable}。")
+          source, = candidates
+          # Copy the published bytes only. Never run a release asset or check out tag code.
+          data = subprocess.check_output(["gh", "api", "-H", "Accept: application/octet-stream",
+                                          f"{base}/assets/{source['id']}"])
+          digest = "sha256:" + hashlib.sha256(data).hexdigest()
+          if not data.startswith(b"MZ") or len(data) != source["size"] or digest != source["digest"]:
+              raise SystemExit("原始 EXE 校验失败，已停止。")
+          Path(stable).write_bytes(data)
+          subprocess.run(["gh", "release", "upload", "--repo", repo, "--", release["tag_name"], stable], check=True)
+          updated = read_release(release["id"])
+          if not any(a["name"] == stable and a["digest"] == digest for a in updated["assets"]):
+              raise SystemExit("新附件的 SHA-256 与原件不一致。")
+          print(f"已补齐 {stable}，{digest}")

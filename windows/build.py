@@ -2,6 +2,7 @@
 """Build the standalone Windows application: python windows/build.py."""
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -59,4 +60,7 @@ def build(entry: Path, dist: Path, work: Path) -> None:
 
 
 if __name__ == "__main__":
-    build(ROOT / "src" / "main.py", ROOT / "交付", ROOT / "build" / "windows")
+    dist = ROOT / "交付"
+    build(ROOT / "src" / "main.py", dist, ROOT / "build" / "windows")
+    # Keep the familiar local name and the version-independent GitHub download.
+    shutil.copyfile(dist / "印笺.exe", dist / "Yinjian-Windows-x64.exe")

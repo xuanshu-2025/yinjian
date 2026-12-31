@@ -1,34 +1,45 @@
-<img src="branding/xuanshu-ai.png" alt="玄枢Ai" width="92" align="right">
+<p align="center">
+  <a href="https://github.com/xuanshu-2025/yinjian/releases/latest/download/Yinjian-Windows-x64.exe"><img src="docs/download-windows.svg" width="480" alt="下载印笺最新版 EXE · Windows 64 位"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/xuanshu-2025/yinjian/releases/latest/download/Yinjian-Windows-x64.exe">EXE 直链</a> &nbsp;·&nbsp; <a href="https://github.com/xuanshu-2025/yinjian/releases/latest">版本与校验值</a> &nbsp;·&nbsp; <a href="https://github.com/xuanshu-2025/yinjian/releases">历史版本</a>
+</p>
 
-# 印笺
+<h1 align="center"><sup><img src="branding/xuanshu-ai.png" width="56" align="middle" alt="玄枢Ai"></sup> 印笺</h1>
+<p align="center">
+  <strong>玄枢Ai · 本地 PDF 与图片盖章工具</strong><br>
+  免安装，支持连续盖章和多页骑缝章
+</p>
 
-**玄枢Ai · 印笺 2.0.0 · Windows 64 位离线印章图片叠加工具**
+<p align="center">
+  <a href="docs/USAGE.md">操作手册</a> · <a href="docs/example-output.pdf">骑缝示例</a> · <a href="NOTICE.md">风险提示</a> · <a href="LICENSE">许可</a>
+</p>
 
-## [直接下载印笺 2.0.0 · Windows 64 位 EXE（40.4 MiB）](https://github.com/xuanshu-2025/yinjian/releases/download/v2.0.0/Yinjian-2.0.0-Windows-x64.exe)
+> **个人免费，禁止商用。** 仅限本人非商业事务。公司内部办公、经营合同、投标、财务处理和为他人代盖均不在许可范围内。请先核实用印授权。
 
-下载后双击即可运行，无需安装依赖。若直链未开始下载，请到[版本发布页](https://github.com/xuanshu-2025/yinjian/releases/tag/v2.0.0)的 **Assets** 区域点击 `Yinjian-2.0.0-Windows-x64.exe`。
+![印笺界面，展示多页 PDF 预览、三类印鉴和印章调节工具](docs/preview.png)
 
-**个人免费，禁止商用。** 本版本公开自有源码，按[印笺个人非商业使用许可](LICENSE)提供。仅限自然人处理自己的非商业事务。公司内部办公、经营合同、投标、财务处理、为他人代盖或把代码集成进商业产品都不在许可范围内。即便没有单独收费，也请核对实际用途。
+## 第一次使用
 
-可以预览 PDF 和图片，点选位置落章，调整尺寸和角度，按页序加盖骑缝章并另存副本。原生窗口，无需浏览器。文档和印章在本机处理。
+下载后双击 EXE，阅读并确认用途即可进入。无需安装 Python、浏览器或插件。文件和印章在本机处理，程序不上传文件，也不保存用途确认记录。
 
-[完整操作手册](docs/USAGE.md) · [使用与风险](NOTICE.md) · [使用许可](LICENSE) · [三页骑缝示例](docs/example-output.pdf) · [数据与安全](SECURITY.md) · [品牌权利](BRANDING.md) · [第三方许可](THIRD_PARTY_NOTICES.md)
+| 操作 | 使用方法 |
+| --- | --- |
+| 打开文件 | 先用内置示例练习，再将 PDF 或单张图片拖到中央。滚到页底继续向下即可翻页。 |
+| 选择印章 | 临时使用可将图样拖到右侧。印鉴库可分别保存公章、法人章和财务章，默认宽度依次为 40、20、38 毫米。 |
+| 连续盖章 | 在空白处移动鼠标查看预览，单击落章。**右键**停止，按 **V** 恢复。 |
+| 调整印章 | 拖动章体移动，拖动右下角缩放，拖动顶部旋转。点右上角的 × 删除，**Ctrl+Z** 撤销。 |
+| 加盖骑缝章 | 设置页码范围、纸边和上下位置，点击一次按钮加盖一组，完成后自动回到手动盖章。 |
+| 导出副本 | 按 **Ctrl+S** 核对用途和权限后另存。随时按 **F1** 查看完整使用说明。 |
 
-> **请核实本次用印权限。** 软件不验证印章、身份和代理权限，不提供证书数字签名或防篡改验证。即使只盖骑缝章，也可能提取完整印章。修改已签名文件可能导致原签名失效。请保留原件，勿把真实合同、印章或签名放入公共仓库。
+## 用印与隐私
 
-![印笺主窗口，演示文件和虚构图样](docs/preview.png)
+- **妥善保管章图。** 即使仅加盖骑缝章，PDF 中也可能提取出完整印章。请保留原件，避免上传真实合同、印章或签名到公共仓库。
+- **核实签署要求。** 本工具只叠加图像，不核验身份、印章真伪或代理权限，不提供证书数字签名和防篡改验证。修改已签名文件可能使原签名失效。
+- **换机前保留原图。** 印鉴库由 Windows 当前账户保护，保存在 `%LOCALAPPDATA%\Yinjian\seals`。复制 EXE 不会转移印鉴库。详见[数据与安全](SECURITY.md)。
 
-## 使用 Windows 版
-
-双击印笺 2.0.0 的 EXE 即可使用，不用安装 Python 或其他依赖。每次启动先阅读使用说明、风险提示和许可，确认个人非商业用途后才能进入。未确认时可直接退出。程序不联网核查用途，也不保存确认记录。
-
-1. 先在三页示例上练习，再把自己的 PDF 或单张图片拖到中央。
-2. 将有权使用的图样拖到右侧预览区，或点选印鉴库的公章、法人章、财务章。默认宽度依次为 40、20、38 毫米。保存和使用章图需分别取得授权。
-3. 单击空白处连续盖章，右键停止。点击已盖的章可移动、缩放、旋转，点右上角 × 删除。在页底继续滚动可翻页。
-4. 在多页 PDF 中点击「加盖骑缝章」一次只生成一组，随后恢复手动盖章。
-5. Ctrl+S 导出前再次核对使用范围、用印授权及保密风险。按 F1 或点击「使用说明」可随时查阅完整手册及许可原文。
-
-印鉴库由 Windows 当前账户保护，位置为 %LOCALAPPDATA%\Yinjian\seals。复制 EXE 不会带走印鉴库。请保管原图并使用独立账户，详情见[数据与安全](SECURITY.md)。
+<details>
+<summary><strong>开发者指南 · 从源码运行、测试与构建</strong></summary>
 
 ## 从源码运行
 
@@ -48,15 +59,17 @@ python -m venv .venv
 .\交付\印笺.exe --self-test
 ```
 
-构建结果位于 `交付/印笺.exe`。自检使用独立临时目录和演示图样，验证三类印章的保存、读取和切换，再放置骑缝章并重新打开导出的 PDF。自检不读取用户印鉴库。退出码 0 表示通过。发布准备见[发布核对表](docs/RELEASE.md)。
+构建生成 `交付/印笺.exe` 和内容相同的 `交付/Yinjian-Windows-x64.exe`。正式版请将后者作为 Release 附件上传，首页按钮会自动指向标为 Latest 的版本。自检仅使用临时印鉴库和演示图样，验证三类印章的保存、切换、骑缝章和 PDF 导出。退出码 0 表示通过。详见[发布核对表](docs/RELEASE.md)。
 
 - `src/main.py` 协调文件、编辑历史和导出。`src/preview.py` 与 `src/model.py` 共用显示方向的页面坐标。PDF 使用点，图片使用校正方向后的像素。
 - `src/pdf_export.py` 使用 pypdf 在原 PDF 上叠加图像并裁切，预览使用 pypdfium2 和 PDFium。`src/image_io.py` 使用 Pillow 处理图像。图片转 PDF 优先采用原图有效且一致的横纵 DPI，否则按 96 ppi 换算。
 - `public/` 已有演示资源。需要重建时可运行 `scripts/make-sample.py` 和 `scripts/make-seal.py`，传入 Noto Sans SC 可变字体路径。重建合同另需 reportlab 5.0.1 和 fonttools 4.63.0。图标由 `windows/make_icon.py` 生成。
 
+</details>
+
 ## 版本与权利
 
-2.0.0 为**源码公开、限制用途**的版本。禁止商用的限制不符合 [OSI 开源定义第 6 条](https://opensource.org/osd)，请勿宣传为允许自由商用的开源项目。新许可只适用于由权利人按本许可发布的自有部分。对已依照 AGPL 等其他许可合法获得的旧版本，原有授权继续按其条款处理。
+本项目自有代码按[个人非商业使用许可](LICENSE)公开源码。禁止商用的限制不符合 [OSI 开源定义第 6 条](https://opensource.org/osd)，请勿宣传为允许自由商用的开源项目。新许可只适用于由权利人按本许可发布的自有部分。对已依照 AGPL 等其他许可合法获得的旧版本，原有授权继续按其条款处理。
 
 [第三方组件](THIRD_PARTY_NOTICES.md)各自保留原许可。Qt、PySide6 和 Shiboken6 按 LGPLv3 使用，用户可替换、调试和重新链接相关库。重新打包时请将应用源码与匹配的库源码一并提供，具体步骤见[发布核对表](docs/RELEASE.md)。
 
