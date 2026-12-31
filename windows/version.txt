@@ -1,0 +1,20 @@
+VSVersionInfo(
+    ffi=FixedFileInfo(
+        filevers=(2, 0, 0, 0),
+        prodvers=(2, 0, 0, 0),
+        mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0, 0),
+    ),
+    kids=[
+        StringFileInfo([
+            StringTable('080404B0', [
+                StringStruct('FileDescription', '印笺 · 离线印章图片叠加工具'),
+                StringStruct('FileVersion', '2.0.0'),
+                StringStruct('InternalName', '印笺'),
+                StringStruct('OriginalFilename', '印笺.exe'),
+                StringStruct('ProductName', '印笺'),
+                StringStruct('ProductVersion', '2.0.0'),
+            ])
+        ]),
+        VarFileInfo([VarStruct('Translation', [2052, 1200])]),
+    ]
+)
