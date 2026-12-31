@@ -4,6 +4,10 @@
 
 **玄枢Ai · 印笺 2.0.0 · Windows 64 位离线印章图片叠加工具**
 
+## [直接下载印笺 2.0.0 · Windows 64 位 EXE（40.4 MiB）](https://github.com/xuanshu-2025/yinjian/releases/download/v2.0.0/Yinjian-2.0.0-Windows-x64.exe)
+
+下载后双击即可运行，无需安装依赖。若直链未开始下载，请到[版本发布页](https://github.com/xuanshu-2025/yinjian/releases/tag/v2.0.0)的 **Assets** 区域点击 `Yinjian-2.0.0-Windows-x64.exe`。
+
 **个人免费，禁止商用。** 本版本公开自有源码，按[印笺个人非商业使用许可](LICENSE)提供。仅限自然人处理自己的非商业事务。公司内部办公、经营合同、投标、财务处理、为他人代盖或把代码集成进商业产品都不在许可范围内。即便没有单独收费，也请核对实际用途。
 
 可以预览 PDF 和图片，点选位置落章，调整尺寸和角度，按页序加盖骑缝章并另存副本。原生窗口，无需浏览器。文档和印章在本机处理。
